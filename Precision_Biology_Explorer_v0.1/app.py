@@ -4,10 +4,11 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 import evidence as ev
+import immune_expression as ie
 
 st.set_page_config(page_title='Precision Biology Explorer', page_icon='🧬', layout='wide')
 st.title('Precision Biology Explorer')
-st.caption('v0.1 • Research prototype • Source-linked molecular and clinical evidence')
+st.caption('v0.2 • Research prototype • Source-linked molecular and clinical evidence')
 st.info('Use public, non-confidential search terms only. Queries are sent to external databases. This tool is for exploratory research, not clinical decisions.')
 
 # Cache each independent request; failures remain visible, never replaced with invented data.
@@ -49,6 +50,12 @@ def table(records, name, bundle=None, link_cols=()):
     return frame
 
 with st.sidebar:
+    workspace = st.radio('Workspace', ['Evidence explorer', 'Immune-cell expression'], key='workspace')
+if workspace == 'Immune-cell expression':
+    ie.render()
+    st.stop()
+
+with st.sidebar:
     st.header('Explore')
     with st.form('search'):
         mode_label = st.radio('Start with', ['Gene', 'Disease'])
@@ -66,6 +73,7 @@ if 'research_query' not in st.session_state:
     st.subheader('Choose a gene or disease to get started')
     st.write('Suggested test cases: MAP4K1 (HPK1) and uterine fibroids (uterine leiomyoma).')
     st.write('Four evidence panels: Disease associations, Population genetics, Therapeutic targets and Supporting literature.')
+    st.write('Choose Immune-cell expression in the sidebar to compare a gene panel across immune cell types.')
     st.stop()
 
 term, mode = st.session_state['research_query']
