@@ -120,8 +120,8 @@ def render():
     with st.form('immune_panel_form'):
         dataset = st.selectbox('Expression dataset', list(DATASETS))
         text = st.text_area('Gene symbols or Ensembl gene IDs (comma or space separated)', value=PRESET, height=105)
-        go = st.form_submit_button('Compare expression',type='primary')
-    if go:
+        submitted = st.form_submit_button('Compare expression',type='primary')
+    if submitted:
         genes = parse_genes(text)
         if not genes or len(genes)>100 or any(not re.fullmatch(r'[A-Z0-9_.-]+',g) for g in genes):
             st.warning('Enter 1 to 100 valid gene symbols or Ensembl IDs.'); return
